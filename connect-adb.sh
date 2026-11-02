@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 #
 # Find the phone's wireless debugging port (it changes each time wireless debugging is turned on) and connect adb to
 # it, so there's no fiddling with the phone or copying ports and pairing codes. Scans the phone's ephemeral ports and
@@ -6,6 +6,10 @@
 # authorized on the phone. build-and-deploy.sh runs this in the background while building.
 #
 # Env: ADB_PHONE_HOST, the phone's address (default 192.168.50.67).
+
+if ! command -v nmap >/dev/null && command -v nix >/dev/null; then
+  exec nix shell nixpkgs#nmap --command bash "$0" "$@"
+fi
 
 set -eu -o pipefail
 
