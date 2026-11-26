@@ -12,7 +12,7 @@
 set -euo pipefail
 
 CMDLINE_TOOLS_BUILD=15859902 # https://developer.android.com/studio#command-line-tools-only
-PLATFORM="platforms;android-37.0"
+PLATFORM="platforms;android-37.1"
 BUILD_TOOLS="build-tools;37.0.0"
 NDK="ndk;30.0.16248370"
 BUNDLETOOL_VERSION=1.18.3 # https://github.com/google/bundletool/releases
