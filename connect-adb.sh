@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 #
 # Find the phone's wireless debugging port (it changes each time wireless debugging is turned on) and connect adb to
 # it, so there's no fiddling with the phone or copying ports and pairing codes. Scans the phone's ephemeral ports and
@@ -7,11 +7,9 @@
 #
 # Env: ADB_PHONE_HOST, the phone's address (default 192.168.50.67).
 
-if ! command -v nmap >/dev/null && command -v nix >/dev/null; then
-  exec nix shell nixpkgs#nmap --command bash "$0" "$@"
-fi
-
 set -eu -o pipefail
+
+type adb >/dev/null 2>&1 || { echo 'Missing adb binary! Did you source ~/.bashrc after running install-android-sdk.sh?'; exit 42; }
 
 HOST="${ADB_PHONE_HOST:-192.168.50.67}"
 
