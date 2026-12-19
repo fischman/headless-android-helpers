@@ -2,7 +2,7 @@
 #
 # AMI: NOTE: this has never been used. Had Claude write it thinking
 # maybe I'd use it instead of manually clicking around Play Console,
-# but haven't reviewed or tried it yet.
+# but haven't tried it yet.
 #
 # Upload a signed AAB to a Play Console testing track via the Google Play Developer API.
 #
