@@ -7,6 +7,8 @@
 #
 # Env: ADB_PHONE_HOST, the phone's address (default 192.168.50.67).
 
+command -v nmap >/dev/null || exec nix shell nixpkgs#nmap --command bash "$0" "$@"
+
 set -eu -o pipefail
 
 type adb >/dev/null 2>&1 || { echo 'Missing adb binary! Did you source ~/.bashrc after running install-android-sdk.sh?'; exit 42; }
