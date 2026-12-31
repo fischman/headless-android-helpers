@@ -120,6 +120,13 @@ else
   TASKS+=("${TASK_PREFIX}assembleDebug")
 fi
 
+# The parallel garbage collector makes R8 about a third faster than the JVM's default (G1). -Dorg.gradle.jvmargs
+# replaces the configured value rather than adding to it, so start from that one.
+JVMARGS="$(gradle-property org.gradle.jvmargs)"
+JVMARGS="${JVMARGS:--Xmx512m -XX:MaxMetaspaceSize=384m}" # Gradle's own defaults.
+# Two collectors are an error, so leave a project's own choice alone.
+[[ "$JVMARGS" =~ -XX:\+Use[A-Za-z0-9]*GC( |$) ]] || GRADLE_ARGS+=("-Dorg.gradle.jvmargs=$JVMARGS -XX:+UseParallelGC")
+
 echo "==> Building ${TASKS[*]} in $ROOT..."
 ./gradlew --warning-mode all \
   ${GRADLE_ARGS[@]+"${GRADLE_ARGS[@]}"} ${EXTRA_GRADLE_ARGS[@]+"${EXTRA_GRADLE_ARGS[@]}"} "${TASKS[@]}"

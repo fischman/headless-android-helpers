@@ -32,6 +32,16 @@ function set-root() {
   fi
 }
 
+# The value of Gradle property $1, from where Gradle would read it: the user's gradle.properties, else the project's.
+function gradle-property() {
+  local f line
+  for f in "${GRADLE_USER_HOME:-$HOME/.gradle}/gradle.properties" "$ROOT/gradle.properties"; do
+    line="$(grep -s "^[[:space:]]*${1//./\\.}[[:space:]]*[=:]" "$f" | tail -1)" || continue
+    sed 's/^[^=:]*[=:][[:space:]]*//; s/[[:space:]]*$//' <<<"$line"
+    return 0
+  done
+}
+
 # The build file of a module directory, if any.
 function build-file() {
   local f
